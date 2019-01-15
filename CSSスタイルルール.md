@@ -13,40 +13,40 @@ https://github.com/hiloki/flocss
 
 特別な理由がない限り IDによるスタイル定義を禁止する。
 
-## 6.3 IDとClassのネーミング
+## 6.3 IDとClassの命名
 
-理解しやすく、一般的なネーミングにする。
+理解しやすく、一般的な命名を行う。
 
 ```css
 /* 非推奨: 意味が無い */
-#yee-1901 {}
+#c-yee-1901 {}
 
 /* 非推奨: 見た目を表す */
-.button-green {}
-.clear {}
+.c-button-green {}
+.c-clear {}
 
 /* 推奨: 具体的 */
-#gallery {}
-#login {}
-.video {}
+.c-gallery {}
+.c-login {}
+.c-video {}
 
 /* 推奨: 一般的 */
-.aux {}
-.alt {}
+.c-aux {}
+.c-alt {}
 ```
 
 ## 6.4 ID名とクラス名のスタイル
 
-ID名とクラス名は可能な限り短くすること。必要であれば長くなっても構わない。
+ID名とクラス名は可能な限り短くすること。ただし、必要であれば長くなっても構わない。
 
 ```css
 /* 非推奨 */
-#navigation {}
-.atr {}
+.c-navigation {}
+.c-atr {}
 
 /* 推奨 */
-#nav {}
-.author {}
+.c-nav {}
+.c-author {}
 ```
 
 ## 6.5 タイプセレクタ
@@ -56,12 +56,12 @@ ID名とクラス名にタイプセレクタを使用するのは避ける。
 
 ```css
 /* 非推奨 */
-ul#example {}
-div.error {}
+ul.c-example {}
+div.c-error {}
 
 /* 推奨 */
-#example {}
-.error {}
+.c-example {}
+.c-error {}
 ```
 
 ## 6.6 ショートハンドプロパティ
@@ -120,8 +120,8 @@ color: #ebc;
 大きなプロジェクトの場合にIDやclass名が重複しないよう、固有の接頭詞を付ける。
 
 ```css
-.adw-help {} /* AdWords */
-#maia-note {} /* Maia */
+.c-adw-help {} /* AdWords */
+.c-maia-note {} /* Maia */
 ```
 
 ## 6.11 ID名、class名の区切り文字
@@ -130,14 +130,14 @@ ID名とクラス名はハイフン(-)を使用して単語を区切る。
 
 ```css
 /* 非推奨: “demo” と “image” の間にハイフンが入っていない。 */
-.demoimage {}
+.c-demoimage {}
 
 /* 非推奨: アンダースコアは使用しない。ハイフンを使用する。 */
-.error_status {}
+.c-error_status {}
 
 /* 推奨 */
-#video-id {}
-.ads-sample {}
+.c-video-id {}
+.c-ads-sample {}
 ```
 
 ## 6.12 ハック
@@ -294,13 +294,13 @@ html {
 ```css
 /* Header */
 
-#adw-header {}
+.c-adw-header {}
 
 /* Footer */
 
-#adw-footer {}
+.c-adw-footer {}
 
 /* Gallery */
 
-.adw-gallery {}
+.c-adw-gallery {}
 ```
