@@ -1,0 +1,306 @@
+# 6. CSS スタイルルール
+
+CSSの基本的な設計手法としては FLOCSS を用いて行う。
+
+https://github.com/hiloki/flocss
+
+## 6.1 CSSバリデーション
+
+可能な限り、適切なCSSを書く。
+[W3C CSS validator](http://jigsaw.w3.org/css-validator/)などのツールを使用してテストする。
+
+## 6.2 IDを利用しない
+
+特別な理由がない限り IDによるスタイル定義を禁止する。
+
+## 6.3 IDとClassのネーミング
+
+理解しやすく、一般的なネーミングにする。
+
+```css
+/* 非推奨: 意味が無い */
+#yee-1901 {}
+
+/* 非推奨: 見た目を表す */
+.button-green {}
+.clear {}
+
+/* 推奨: 具体的 */
+#gallery {}
+#login {}
+.video {}
+
+/* 推奨: 一般的 */
+.aux {}
+.alt {}
+```
+
+## 6.4 ID名とクラス名のスタイル
+
+ID名とクラス名は可能な限り短くすること。必要であれば長くなっても構わない。
+
+```css
+/* 非推奨 */
+#navigation {}
+.atr {}
+
+/* 推奨 */
+#nav {}
+.author {}
+```
+
+## 6.5 タイプセレクタ
+
+ID名とクラス名にタイプセレクタを使用するのは避ける。
+[パフォーマンスの理由](http://www.stevesouders.com/blog/2009/06/18/simplifying-css-selectors/)からも、不必要な子孫セレクタを使用するのは避ける。
+
+```css
+/* 非推奨 */
+ul#example {}
+div.error {}
+
+/* 推奨 */
+#example {}
+.error {}
+```
+
+## 6.6 ショートハンドプロパティ
+
+可能な限りショートハンドプロパティを使用する。
+CSSは様々な[ショートハンドプロバティ](http://www.w3.org/TR/CSS21/about.html#shorthand)を提供している。
+
+```css
+/* 非推奨 */
+border-top-style: none;
+font-family: palatino, georgia, serif;
+font-size: 100%;
+line-height: 1.6;
+padding-bottom: 2em;
+padding-left: 1em;
+padding-right: 1em;
+padding-top: 0;
+
+/* 推奨 */
+border-top: 0;
+font: 100%/1.6 palatino, georgia, serif;
+padding: 0 1em 2em;
+```
+
+## 6.7 0と単位
+
+0の後の単位は省略する。
+
+```css
+margin: 0;
+padding: 0;
+```
+
+## 6.8 小数点の値の始めの数字
+
+始めの数字は省略する。
+
+```css
+font-size: .8em;
+```
+
+## 6.9 HEX形式の色指定
+
+可能であれば3文字の色コードを使用する。
+
+```css
+/* 非推奨 */
+color: #eebbcc;
+
+/* 推奨 */
+color: #ebc;
+```
+
+## 6.10 接頭詞(任意)
+
+大きなプロジェクトの場合にIDやclass名が重複しないよう、固有の接頭詞を付ける。
+
+```css
+.adw-help {} /* AdWords */
+#maia-note {} /* Maia */
+```
+
+## 6.11 ID名、class名の区切り文字
+
+ID名とクラス名はハイフン(-)を使用して単語を区切る。
+
+```css
+/* 非推奨: “demo” と “image” の間にハイフンが入っていない。 */
+.demoimage {}
+
+/* 非推奨: アンダースコアは使用しない。ハイフンを使用する。 */
+.error_status {}
+
+/* 推奨 */
+#video-id {}
+.ads-sample {}
+```
+
+## 6.12 ハック
+
+CSSを使用したユーザーエージェントの判定は避ける。違うアプローチを先に試す。
+
+## 6.13 CSS書式ルール
+
+### 6.13.1 プロパティを記述する順番
+
+アルファベット順に記述する。(prefixは除外だが、-mozは-webkitの前に来るなどの順番は守る)
+
+```html
+background: fuchsia;
+border: 1px solid;
+-moz-border-radius: 4px;
+-webkit-border-radius: 4px;
+border-radius: 4px;
+color: black;
+text-align: center;
+text-indent: 2em;
+```
+
+### 6.13.2 ブロック単位のインデント
+
+階層がわかるようにブロック単位でインデントする。
+
+```css
+@media screen, projection {
+
+  html {
+    background: #fff;
+    color: #444;
+  }
+
+}
+```
+
+### 6.13.3 宣言の終止符
+
+宣言の後ろに毎回セミコロン(;)を付ける。
+
+```css
+/* 非推奨 */
+.test {
+  display: block;
+  height: 100px
+}
+
+/* 推奨 */
+.test {
+  display: block;
+  height: 100px;
+}
+```
+
+### 6.13.4 プロパティ名の終止符
+
+プロパティ名のコロン(:)の後ろにスペースを一つ入れる。
+
+```css
+/* 非推奨 */
+h3 {
+  font-weight:bold;
+}
+/* 推奨 */
+h3 {
+  font-weight: bold;
+}
+```
+
+### 6.13.5 ブロックと宣言の分離
+
+セレクタ名の後ろにスペースを一つ入れる。
+
+```css
+/* 非推奨: スペースがない */
+#video{
+  margin-top: 1em;
+}
+
+/* 非推奨: 改行は必要ない */
+#video
+{
+  margin-top: 1em;
+}
+/* 推奨 */
+#video {
+  margin-top: 1em;
+}
+```
+
+### 6.13.6 セレクタと宣言の分離
+
+それぞれのセレクタと宣言を改行する。
+
+```css
+/* 非推奨 */
+a:focus, a:active {
+  position: relative; top: 1px;
+}
+/* 推奨 */
+h1,
+h2,
+h3 {
+  font-weight: normal;
+  line-height: 1.2;
+}
+```
+
+### 6.13.7 ルールの分離
+
+ルールとルールの間は1行空ける。
+
+```css
+html {
+  background: #fff;
+}
+
+body {
+  margin: auto;
+  width: 50%;
+}
+```
+
+### 6.13.8 CSS引用符
+
+属性セレクタやプロパティ値の引用符にはシングルクォーテーション(')を使用する。
+URI値には引用符を使用しない。 
+例外: @charsetを使用する必要がない場合は、[シングルクォーテーションは許可されない](http://www.w3.org/TR/CSS21/syndata.html#charset)為、ダブルクォーテーションを使用する。
+
+```css
+/* 非推奨 */
+@import url("//www.google.com/css/maia.css");
+
+html {
+  font-family: "open sans", arial, sans-serif;
+}
+/* 推奨 */
+@import url(//www.google.com/css/maia.css);
+
+html {
+  font-family: 'open sans', arial, sans-serif;
+}
+```
+
+## 6.14 CSSメタルール
+
+### セクションのコメント(任意)
+
+可能であれば、セクションのかたまり毎にコメントを書く。
+セクションの区切りに改行を入れる。
+
+```css
+/* Header */
+
+#adw-header {}
+
+/* Footer */
+
+#adw-footer {}
+
+/* Gallery */
+
+.adw-gallery {}
+```
