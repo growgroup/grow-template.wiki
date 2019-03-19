@@ -176,3 +176,14 @@ block, list, table要素は改行し、その子要素にはインデントを�
 <!-- 推奨 -->
 <a class="maia-button maia-button-secondary">Sign in</a>
 ```
+
+### 5.8.3 Font Awesomeのアイコンの使用に関して
+
+WP構築にアイコンの編集が難しいので
+```html
+<!-- 非推奨 -->
+<i class="fa fa-phone" aria-hidden="true"></i>
+
+<!-- 推奨 -->
+css の before,afterで指定すること
+```
